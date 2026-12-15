@@ -3,7 +3,8 @@
 // Tanpa dependensi. Dijalankan otomatis oleh Vercel saat deploy.
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { inflateRawSync } from 'node:zlib';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +12,52 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'data', 'releases.json');
 const output = join(root, 'public', 'data', 'releases.json');
 const downloads = join(root, 'public', 'downloads');
+const iconsDir = join(root, 'public', 'icons');
+
+// Baca ikon langsung dari APK (APK = file ZIP). Tanpa dependensi.
+const DENSITY = { xxxhdpi: 640, xxhdpi: 480, xhdpi: 320, hdpi: 240, mdpi: 160 };
+function readZipEntries(buf) {
+  let e = buf.length - 22;
+  while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('bukan file ZIP/APK yang valid');
+  const count = buf.readUInt16LE(e + 10);
+  let p = buf.readUInt32LE(e + 16);
+  const out = [];
+  for (let i = 0; i < count && buf.readUInt32LE(p) === 0x02014b50; i++) {
+    const nameLen = buf.readUInt16LE(p + 28), extraLen = buf.readUInt16LE(p + 30), commentLen = buf.readUInt16LE(p + 32);
+    out.push({ name: buf.toString('utf8', p + 46, p + 46 + nameLen), method: buf.readUInt16LE(p + 10), csize: buf.readUInt32LE(p + 20), offset: buf.readUInt32LE(p + 42) });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+function entryData(buf, en) {
+  const start = en.offset + 30 + buf.readUInt16LE(en.offset + 26) + buf.readUInt16LE(en.offset + 28);
+  const raw = buf.subarray(start, start + en.csize);
+  return en.method === 0 ? raw : inflateRawSync(raw);
+}
+async function extractIcon(apkPath, id) {
+  try {
+    const buf = await readFile(apkPath);
+    let best = null;
+    for (const en of readZipEntries(buf)) {
+      const m = en.name.match(/^res\/(?:mipmap|drawable)([^/]*)\/([^/]+)\.(png|webp)$/i);
+      if (!m) continue;
+      const base = m[2].toLowerCase();
+      if (!/^(ic_launcher|app_icon|icon|logo)/.test(base) || /foreground|background|monochrome/.test(base)) continue;
+      const dens = Object.entries(DENSITY).find(([k]) => m[1].toLowerCase().includes(k));
+      const score = (dens ? dens[1] : 100) * 10 + (base.includes('round') ? 0 : 5) + (base === 'ic_launcher' ? 3 : 0);
+      if (!best || score > best.score) best = { en, ext: m[3].toLowerCase(), score };
+    }
+    if (!best) return null;
+    await mkdir(iconsDir, { recursive: true });
+    const fileName = `${id}.${best.ext}`;
+    await writeFile(join(iconsDir, fileName), entryData(buf, best.en));
+    return `/icons/${fileName}`;
+  } catch (err) {
+    console.warn(`! ikon tidak bisa dibaca dari ${apkPath}: ${err.message}`);
+    return null;
+  }
+}
 
 const sha256 = (path) =>
   new Promise((ok, fail) => {
@@ -18,6 +65,7 @@ const sha256 = (path) =>
     createReadStream(path).on('data', (c) => hash.update(c)).on('error', fail).on('end', () => ok(hash.digest('hex')));
   });
 
+await rm(iconsDir, { recursive: true, force: true }); // ikon dibuat ulang tiap build
 const data = JSON.parse(await readFile(source, 'utf8'));
 const releases = [];
 
@@ -35,6 +83,7 @@ for (const [i, r] of (data.releases || []).entries()) {
       item.size = info.size;
       item.sha256 = await sha256(path);
       item.date = r.date || info.mtime.toISOString().slice(0, 10);
+      if (!r.icon) { const ic = await extractIcon(path, name.replace(/[^\w.-]/g, '_')); if (ic) item.icon = ic; }
     } catch {
       console.warn(`! ${label}: file public/downloads/${name} tidak ditemukan, rilis dilewati.`);
       continue;
@@ -54,7 +103,8 @@ for (const name of await readdir(downloads).catch(() => [])) {
   const path = join(downloads, name);
   const info = await stat(path);
   const version = (name.match(/(\d+(?:\.\d+)+)/) || [])[1] || name.replace(/\.apk$/i, '');
-  releases.push({ version, file: name, size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
+  const icon = await extractIcon(path, name.replace(/[^\w.-]/g, '_'));
+  releases.push({ version, file: name, ...(icon && { icon }), size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
   console.log(`+ ${name}: terdeteksi otomatis sebagai versi ${version} (tambahkan catatan di data/releases.json bila perlu).`);
 }
 

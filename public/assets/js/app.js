@@ -54,8 +54,9 @@
     const size = fmtSize(r.size);
     el.innerHTML = `
       <div class="latest-top"><span class="badge">Rilis terbaru</span><span class="latest-date">${fmtDate(r.date)}</span></div>
-      <p class="latest-version">Versi ${esc(r.version)}</p>
-      <p class="latest-sub">${esc(app.name || 'LUMEN')} untuk Android</p>
+      <div class="latest-id">${r.icon ? `<img class="app-icon" src="${esc(r.icon)}" alt="" width="64" height="64">` : ''}
+        <div><p class="latest-version">Versi ${esc(r.version)}</p>
+        <p class="latest-sub">${esc(app.name || 'LUMEN')} untuk Android</p></div></div>
       <dl class="facts">
         <div><dt>Ukuran</dt><dd>${size || '—'}</dd></div>
         <div><dt>Format</dt><dd>APK</dd></div>
@@ -100,6 +101,10 @@
 
       if (!releases.length) return renderEmpty(latest, list);
       renderLatest(latest, releases[0], app);
+      if (releases[0].icon) {
+        document.querySelectorAll('.brand-mark').forEach((m) => { m.classList.add('has-img'); m.innerHTML = `<img src="${esc(releases[0].icon)}" alt="">`; });
+        const fav = document.querySelector('link[rel=icon]'); if (fav) fav.href = releases[0].icon;
+      }
       renderHistory(list, releases);
     } catch {
       latest.innerHTML = '<div class="empty-state"><h2>Gagal memuat data</h2><p>Periksa koneksi internet Anda, lalu muat ulang halaman.</p></div>';
