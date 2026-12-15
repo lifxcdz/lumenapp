@@ -2,7 +2,7 @@
 // dari APK di public/downloads, lalu menulis public/data/releases.json.
 // Tanpa dependensi. Dijalankan otomatis oleh Vercel saat deploy.
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -43,16 +43,17 @@ async function extractIcon(apkPath, id) {
       const m = en.name.match(/^res\/(?:mipmap|drawable)([^/]*)\/([^/]+)\.(png|webp)$/i);
       if (!m) continue;
       const base = m[2].toLowerCase();
-      if (!/^(ic_launcher|app_icon|icon|logo)/.test(base) || /foreground|background|monochrome/.test(base)) continue;
+      if (!/(launcher|app_icon|^icon|logo)/.test(base) || /background|monochrome|banner/.test(base)) continue;
+      const fg = /foreground/.test(base); // adaptive icon: hanya lapisan depan (transparan)
       const dens = Object.entries(DENSITY).find(([k]) => m[1].toLowerCase().includes(k));
-      const score = (dens ? dens[1] : 100) * 10 + (base.includes('round') ? 0 : 5) + (base === 'ic_launcher' ? 3 : 0);
-      if (!best || score > best.score) best = { en, ext: m[3].toLowerCase(), score };
+      const score = (fg ? 0 : 100000) + (dens ? dens[1] : 100) * 10 + (base.includes('round') ? 0 : 5) + (base === 'ic_launcher' ? 3 : 0);
+      if (!best || score > best.score) best = { en, ext: m[3].toLowerCase(), score, fg };
     }
     if (!best) return null;
     await mkdir(iconsDir, { recursive: true });
     const fileName = `${id}.${best.ext}`;
     await writeFile(join(iconsDir, fileName), entryData(buf, best.en));
-    return `/icons/${fileName}`;
+    return { src: `/icons/${fileName}`, fg: best.fg };
   } catch (err) {
     console.warn(`! ikon tidak bisa dibaca dari ${apkPath}: ${err.message}`);
     return null;
@@ -83,7 +84,7 @@ for (const [i, r] of (data.releases || []).entries()) {
       item.size = info.size;
       item.sha256 = await sha256(path);
       item.date = r.date || info.mtime.toISOString().slice(0, 10);
-      if (!r.icon) { const ic = await extractIcon(path, name.replace(/[^\w.-]/g, '_')); if (ic) item.icon = ic; }
+      if (!r.icon) { const ic = await extractIcon(path, name.replace(/[^\w.-]/g, '_')); if (ic) { item.icon = ic.src; if (ic.fg) item.iconFg = true; } }
     } catch {
       console.warn(`! ${label}: file public/downloads/${name} tidak ditemukan, rilis dilewati.`);
       continue;
@@ -104,8 +105,16 @@ for (const name of await readdir(downloads).catch(() => [])) {
   const info = await stat(path);
   const version = (name.match(/(\d+(?:\.\d+)+)/) || [])[1] || name.replace(/\.apk$/i, '');
   const icon = await extractIcon(path, name.replace(/[^\w.-]/g, '_'));
-  releases.push({ version, file: name, ...(icon && { icon }), size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
+  releases.push({ version, file: name, ...(icon && { icon: icon.src, ...(icon.fg && { iconFg: true }) }), size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
   console.log(`+ ${name}: terdeteksi otomatis sebagai versi ${version} (tambahkan catatan di data/releases.json bila perlu).`);
+}
+
+// Cadangan: jika ikon tidak terbaca dari APK, pakai public/assets/icon.(png|webp|jpg|svg) bila ada.
+const fallback = ['png', 'webp', 'jpg', 'svg'].find((e) => existsSync(join(root, 'public', 'assets', `icon.${e}`)));
+for (const r of releases) {
+  if (r.icon) continue;
+  if (fallback) r.icon = `/assets/icon.${fallback}`;
+  else if (r.file) console.warn(`! ${r.file}: ikon tidak ditemukan di APK. Taruh gambar di public/assets/icon.png sebagai cadangan.`);
 }
 
 releases.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));

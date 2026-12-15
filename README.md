@@ -17,7 +17,7 @@ Taruh file APK di `public/downloads/` (beri nama seperti `LUMEN-1.2.0.apk`), lal
 
 ## Ikon aplikasi (otomatis)
 Ikon diambil langsung dari dalam APK saat build, jadi tidak perlu mengunggah ikon manual. Ikon tampil di kartu rilis terbaru, logo header, dan favicon. Jika ikon tidak ditemukan, situs memakai logo huruf "L".
-Batasan: ikon yang hanya berupa XML (adaptive icon tanpa PNG/WebP cadangan) atau yang nama resource-nya diacak oleh shrinker tidak bisa dibaca. Solusinya: taruh gambar ikon di `public/assets/` (mis. `lumen.png`), lalu isi `"icon": "/assets/lumen.png"` pada rilis tersebut di `data/releases.json`.
+Batasan: ikon yang hanya berupa XML (adaptive icon tanpa PNG/WebP cadangan) atau yang nama resource-nya diacak oleh shrinker tidak bisa dibaca. Solusinya: taruh gambar ikon bernama `icon.png` (atau `.webp`, `.jpg`, `.svg`) di `public/assets/`. File itu otomatis dipakai sebagai cadangan. Untuk ikon berbeda per rilis, isi `"icon": "/assets/nama.png"` pada rilis tersebut di `data/releases.json`.
 
 ## Cara merilis versi baru dengan catatan (3 langkah)
 
