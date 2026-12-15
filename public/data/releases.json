@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "LUMEN",
+    "tagline": "Aplikasi Android resmi LUMEN",
+    "description": "Unduh versi terbaru LUMEN langsung dari sumber resmi, lengkap dengan catatan rilis dan checksum untuk memverifikasi keaslian file.",
+    "minAndroid": "Android 8.0 atau lebih baru",
+    "contact": ""
+  },
+  "releases": []
+}

@@ -1,42 +1,59 @@
-# LUMEN APK Center — Vercel (tanpa PHP)
+# LUMEN APK Center
 
-Website statis HTML/CSS/JavaScript dengan API serverless Node.js Vercel dan Vercel Blob untuk penyimpanan APK. Tidak menggunakan PHP.
+Situs unduhan APK yang statis dan sederhana. **Tanpa admin panel, tanpa password, tanpa database, tanpa PHP.**
+APK diunggah secara manual ke satu folder, lalu satu file JSON mengatur versi dan catatan rilisnya.
 
-## Fitur
-- Satu aplikasi: LUMEN.
-- Daftar APK dan riwayat versi diambil dari file APK yang benar-benar tersimpan di Vercel Blob.
-- Panel admin untuk mengunggah APK versi baru.
-- Catatan rilis, ukuran file, tanggal upload, tautan unduh.
-- Responsif untuk HP dan desktop.
-- Tidak menampilkan rilis contoh/dummy.
+## Struktur
+
+```
+data/releases.json      ← satu-satunya file yang Anda edit (versi + catatan rilis)
+public/downloads/       ← taruh file .apk di sini
+public/                 ← isi situs (HTML, CSS, JS)
+scripts/build.mjs       ← otomatis menghitung ukuran file + checksum SHA-256
+```
+
+## Cara merilis versi baru (3 langkah)
+
+1. **Taruh file APK** di folder `public/downloads/`, misalnya `LUMEN-1.2.0.apk`.
+2. **Tambahkan satu blok** di `data/releases.json`, pada bagian `releases`:
+
+   ```json
+   {
+     "version": "1.2.0",
+     "date": "2026-12-10",
+     "file": "LUMEN-1.2.0.apk",
+     "notes": [
+       "Tampilan baru yang lebih rapi",
+       "Perbaikan bug dan peningkatan performa"
+     ]
+   }
+   ```
+3. **Commit dan push** ke GitHub (atau jalankan `vercel --prod`). Vercel membangun ulang situs otomatis.
+
+Ukuran file dan checksum SHA-256 dihitung otomatis. Rilis terbaru ditentukan dari `date`, dan rilis lama tetap tampil di Riwayat versi.
+
+### Isi field
+
+| Field | Wajib | Keterangan |
+|---|---|---|
+| `version` | ya | Nomor versi, mis. `1.2.0` |
+| `file` | salah satu | Nama file di `public/downloads/` |
+| `url` | salah satu | Tautan unduhan eksternal (lihat catatan ukuran di bawah) |
+| `date` | tidak | Format `YYYY-MM-DD`. Jika kosong, dipakai tanggal file |
+| `notes` | tidak | Daftar poin perubahan |
+| `minAndroid` | tidak | Mengganti kebutuhan Android untuk rilis ini |
+
+Informasi umum aplikasi (nama, deskripsi, kebutuhan Android) ada di bagian `app` pada file yang sama.
+
+## Menghapus atau menyembunyikan rilis
+Hapus blok rilis dari `data/releases.json` (dan file APK-nya bila perlu), lalu deploy ulang.
 
 ## Deploy ke Vercel
-1. Buat project Vercel dari folder ini atau upload repository GitHub.
-2. Di dashboard Vercel, buka **Storage → Blob** lalu buat Blob Store dan hubungkan ke project.
-3. Buka **Settings → Environment Variables** dan tambahkan:
-   - `ADMIN_PASSWORD` = password admin yang kuat.
-   - `BLOB_READ_WRITE_TOKEN` biasanya ditambahkan otomatis saat Blob Store dihubungkan. Jika belum, salin token dari Blob Store.
-4. Redeploy project setelah menambah/mengubah environment variables.
-5. Buka domain website. Panel Admin ada di bagian bawah halaman.
+1. Upload folder ini ke GitHub, lalu **Add New → Project** di Vercel dan pilih repositori.
+2. Tidak perlu environment variable. Pengaturan build sudah ada di `vercel.json`.
+3. Setiap push akan memperbarui situs.
 
-## Upload APK
-- Masuk ke bagian Admin.
-- Masukkan `ADMIN_PASSWORD`.
-- Isi versi dan catatan rilis.
-- Pilih file `.apk`, lalu tekan Unggah.
-- APK dan metadata tersimpan di Vercel Blob. Rilis lama tetap ada di daftar versi.
-
-## Jalankan lokal
-Butuh Node.js dan Vercel CLI:
-```bash
-npm install
-npm i -g vercel
-vercel dev
-```
-Buat file `.env` berdasarkan `.env.example` dan isi token Blob serta password admin.
-
-## Catatan
-- Endpoint upload menggunakan mekanisme client upload Vercel Blob; ukuran upload mengikuti batas dan dukungan Vercel Blob yang berlaku.
-- Jangan menaruh password admin di file HTML/JavaScript. Atur hanya melalui Environment Variables.
-- Untuk Android menerima APK baru sebagai update, package name dan signing key harus sama dengan APK versi sebelumnya.
-- Browser tidak dapat menjamin teks atau file tidak bisa disalin. Pembatasan salin hanya penghalang ringan, bukan keamanan.
+## Catatan penting
+- **Batas ukuran file:** GitHub menolak file di atas 100 MB per file, dan Vercel membatasi ukuran file statis. Untuk APK yang besar, unggah ke GitHub Releases atau penyimpanan lain, lalu isi `"url"` sebagai ganti `"file"`. Checksum tidak dihitung otomatis untuk `url`, tetapi Anda bisa mengisi `"sha256"` secara manual.
+- **Pembaruan di Android:** agar APK baru dikenali sebagai update, package name dan signing key harus sama dengan versi sebelumnya.
+- **Uji lokal:** `npm run build`, lalu buka folder `public` dengan server statis apa pun (mis. `npx serve public`).

@@ -1,18 +1,141 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d1b"><meta name="description" content="LUMEN — pusat unduhan dan pembaruan aplikasi.">
-<title>LUMEN — APK Center</title><link rel="stylesheet" href="/assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pusat unduhan resmi LUMEN untuk Android: versi terbaru, catatan rilis, dan verifikasi file.">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1018" media="(prefers-color-scheme: dark)">
+<title>LUMEN — Unduh untuk Android</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Cpath d='M11 8v14h10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-mark">L</span><span>LUMEN<small>APK CENTER</small></span></a><nav><a class="active" href="#home">Beranda</a><a href="#versions">Versi</a><a href="#guide">Panduan</a><a href="#admin">Admin</a></nav><button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button></header>
-<main>
-<section class="hero" id="home"><div class="hero-copy"><span class="eyebrow"><i></i> OFFICIAL APPLICATION</span><h1>One app.<br><em>Always evolving.</em></h1><p>Pusat unduhan resmi LUMEN. Dapatkan versi terbaru dan lihat riwayat pembaruan dalam satu tempat.</p><div class="hero-actions"><a class="btn primary" href="#download">Unduh LUMEN <span>↗</span></a><a class="btn ghost" href="#versions">Riwayat versi</a></div><div class="hero-meta"><span><b id="releaseCount">—</b> versi tersedia</span><span>•</span><span>Android APK</span></div></div><div class="app-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="app-icon">L<span></span></div><div class="art-caption">LUMEN <small>APPLICATION</small></div></div></section>
-<section class="download section" id="download"><div class="section-head"><div><span class="eyebrow">GET THE APP</span><h2>Unduh aplikasi</h2></div><span class="live-pill"><i></i> RELEASE CENTER</span></div><div class="release-card" id="latest"><div class="release-icon">L</div><div class="release-info"><span class="tag">VERSI TERBARU</span><h3>Memuat informasi…</h3><p>Mohon tunggu sebentar.</p></div><div class="release-action"><a class="btn primary disabled" href="#">Memuat…</a><small id="latestSize"></small></div></div><p class="empty hidden" id="emptyLatest">Belum ada file APK yang tersedia.</p></section>
-<section class="section" id="versions"><div class="section-head"><div><span class="eyebrow">CHANGELOG</span><h2>Riwayat versi</h2><p class="sub">Pembaruan LUMEN sebelumnya tetap dapat ditemukan di sini.</p></div></div><div class="version-list" id="versionList"><div class="loading-line">Mengambil daftar versi…</div></div></section>
-<section class="section guide-section" id="guide"><div class="section-head"><div><span class="eyebrow">QUICK GUIDE</span><h2>Panduan instalasi</h2></div></div><div class="guide-grid"><article><span>01</span><h3>Unduh APK</h3><p>Pilih versi terbaru, lalu tekan tombol unduh dan tunggu hingga file selesai diunduh.</p></article><article><span>02</span><h3>Pasang aplikasi</h3><p>Buka file APK yang sudah diunduh. Ikuti petunjuk Android untuk menyelesaikan pemasangan.</p></article><article><span>03</span><h3>Perbarui versi</h3><p>Unduh versi terbaru dan pasang di atas versi sebelumnya. Jangan hapus aplikasi lama jika ingin mempertahankan data.</p></article></div><div class="notice"><b>Catatan pembaruan</b><p>Agar Android mengenali APK sebagai update, setiap versi harus memakai package name dan kunci tanda tangan (signing key) yang sama.</p></div></section>
-<section class="section admin-section" id="admin"><div class="section-head"><div><span class="eyebrow">CONTROL PANEL</span><h2>Admin upload</h2><p class="sub">Tambahkan versi baru untuk aplikasi LUMEN.</p></div></div><form id="adminForm" class="admin-card"><label>Password admin<input type="password" id="password" autocomplete="current-password" required placeholder="Masukkan password admin"></label><div class="form-grid"><label>Nama aplikasi<input value="LUMEN" id="appName" required></label><label>Versi<input id="version" required placeholder="Contoh: 1.2.0"></label></div><label>Catatan pembaruan<textarea id="notes" rows="3" placeholder="Apa yang baru pada versi ini?"></textarea></label><label>File APK<input type="file" id="apkFile" accept=".apk,application/vnd.android.package-archive" required></label><button class="btn primary submit-btn" id="uploadBtn" type="submit">Unggah versi <span>↑</span></button><p class="form-status" id="formStatus" role="status"></p><small class="muted">Upload menggunakan Vercel Blob. Password admin disimpan sebagai Environment Variable di Vercel, bukan di kode website.</small></form></section>
-</main><footer><a class="brand" href="#"><span class="brand-mark">L</span><span>LUMEN<small>APK CENTER</small></span></a><span>© <span id="year"></span> LUMEN. All rights reserved.</span><a href="#home">Kembali ke atas ↑</a></footer>
-<script type="module" src="/assets/js/app.js"></script>
-</body></html>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="LUMEN — beranda">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name" data-app-name>LUMEN</span>
+    </a>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#unduh">Unduh</a>
+      <a href="#riwayat">Riwayat versi</a>
+      <a href="#panduan">Panduan</a>
+      <a href="#faq">Pertanyaan umum</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO + RILIS TERBARU -->
+<section class="hero" id="unduh">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Distribusi resmi · Android</p>
+      <h1><span data-app-name>LUMEN</span> untuk Android</h1>
+      <p class="lede" id="appDescription">Unduh versi terbaru langsung dari sumber resmi.</p>
+      <ul class="assurances">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>File resmi tanpa perantara</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Checksum SHA-256 untuk verifikasi</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Riwayat versi tersimpan lengkap</li>
+      </ul>
+    </div>
+
+    <aside class="latest" id="latest" aria-live="polite">
+      <div class="state-loading">Memuat informasi rilis…</div>
+    </aside>
+  </div>
+</section>
+
+<!-- RIWAYAT -->
+<section class="section" id="riwayat">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Changelog</p>
+      <h2>Riwayat versi</h2>
+      <p class="sub">Seluruh rilis tersedia di sini, dari yang terbaru. Rilis lama tetap dapat diunduh bila diperlukan.</p>
+    </header>
+    <div class="timeline" id="versionList"><p class="state-loading">Memuat daftar versi…</p></div>
+  </div>
+</section>
+
+<!-- PANDUAN -->
+<section class="section alt" id="panduan">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Panduan</p>
+      <h2>Cara memasang</h2>
+      <p class="sub">Tiga langkah singkat. Tidak memerlukan akun atau pendaftaran.</p>
+    </header>
+    <ol class="steps">
+      <li>
+        <span class="step-no">1</span>
+        <h3>Unduh file APK</h3>
+        <p>Tekan tombol <b>Unduh</b> pada rilis terbaru. Jika browser menampilkan peringatan tipe file, pilih <b>Tetap unduh</b>.</p>
+      </li>
+      <li>
+        <span class="step-no">2</span>
+        <h3>Izinkan pemasangan</h3>
+        <p>Buka file yang telah diunduh. Bila diminta, aktifkan <b>Izinkan dari sumber ini</b> pada pengaturan Android, lalu kembali.</p>
+      </li>
+      <li>
+        <span class="step-no">3</span>
+        <h3>Pasang dan buka</h3>
+        <p>Tekan <b>Pasang</b>. Setelah selesai, buka <span data-app-name>LUMEN</span> dari layar utama.</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <p><b>Memperbarui dari versi lama:</b> pasang APK baru langsung di atas aplikasi yang ada. Data Anda tetap aman, jadi tidak perlu menghapus aplikasi terlebih dahulu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <header class="section-head">
+      <p class="eyebrow">Bantuan</p>
+      <h2>Pertanyaan umum</h2>
+    </header>
+    <div class="faq">
+      <details>
+        <summary>Android menampilkan peringatan “sumber tidak dikenal”. Apakah aman?</summary>
+        <p>Peringatan ini muncul pada semua aplikasi yang dipasang di luar Google Play. Pastikan Anda mengunduh dari halaman resmi ini, lalu cocokkan checksum (lihat pertanyaan berikutnya) bila ingin memastikan file belum berubah.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara memverifikasi keaslian file?</summary>
+        <p>Setiap rilis menampilkan checksum SHA-256. Setelah mengunduh, hitung checksum file Anda dengan aplikasi pemeriksa hash di Android, atau perintah <code>sha256sum nama-file.apk</code> di komputer. Jika hasilnya sama persis dengan yang tertera, file asli dan utuh.</p>
+      </details>
+      <details>
+        <summary>Pemasangan gagal dengan pesan “aplikasi tidak terpasang”.</summary>
+        <p>Penyebab paling umum: versi yang terpasang ditandatangani dengan kunci berbeda, penyimpanan penuh, atau file belum selesai diunduh. Periksa ruang penyimpanan, unduh ulang file, lalu coba lagi. Bila tetap gagal, hapus versi lama lalu pasang ulang (data lokal akan hilang).</p>
+      </details>
+      <details>
+        <summary>Apakah saya perlu menghapus versi lama sebelum memperbarui?</summary>
+        <p>Tidak. Pasang APK versi terbaru di atas versi yang ada. Android akan memperbarui aplikasi dan mempertahankan data Anda.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <span class="brand small"><span class="brand-mark" aria-hidden="true"></span><span data-app-name>LUMEN</span></span>
+    <span>© <span id="year"></span> <span data-app-name>LUMEN</span>. Seluruh hak cipta dilindungi.</span>
+    <a href="#top">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
