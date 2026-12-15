@@ -12,7 +12,10 @@ public/                 ← isi situs (HTML, CSS, JS)
 scripts/build.mjs       ← otomatis menghitung ukuran file + checksum SHA-256
 ```
 
-## Cara merilis versi baru (3 langkah)
+## Cara tercepat
+Taruh file APK di `public/downloads/` (beri nama seperti `LUMEN-1.2.0.apk`), lalu push. APK otomatis tampil dengan versi dari nama file dan tanggal dari file. Catatan rilis tidak wajib, tetapi bisa ditambahkan dengan cara di bawah.
+
+## Cara merilis versi baru dengan catatan (3 langkah)
 
 1. **Taruh file APK** di folder `public/downloads/`, misalnya `LUMEN-1.2.0.apk`.
 2. **Tambahkan satu blok** di `data/releases.json`, pada bagian `releases`:

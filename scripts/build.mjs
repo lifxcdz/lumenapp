@@ -3,7 +3,7 @@
 // Tanpa dependensi. Dijalankan otomatis oleh Vercel saat deploy.
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,6 +44,18 @@ for (const [i, r] of (data.releases || []).entries()) {
     continue;
   }
   releases.push(item);
+}
+
+// Deteksi otomatis: APK di public/downloads yang belum ditulis di JSON tetap ditampilkan.
+// Versi diambil dari nama file (mis. LUMEN-1.2.0.apk -> 1.2.0), tanggal dari waktu file.
+const known = new Set(releases.map((r) => r.file).filter(Boolean));
+for (const name of await readdir(downloads).catch(() => [])) {
+  if (!/\.apk$/i.test(name) || known.has(name)) continue;
+  const path = join(downloads, name);
+  const info = await stat(path);
+  const version = (name.match(/(\d+(?:\.\d+)+)/) || [])[1] || name.replace(/\.apk$/i, '');
+  releases.push({ version, file: name, size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
+  console.log(`+ ${name}: terdeteksi otomatis sebagai versi ${version} (tambahkan catatan di data/releases.json bila perlu).`);
 }
 
 releases.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
