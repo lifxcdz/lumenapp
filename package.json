@@ -1,0 +1,13 @@
+{
+  "name": "lumen-apk-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo Static site ready"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}
