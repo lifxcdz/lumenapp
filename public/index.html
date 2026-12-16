@@ -2,123 +2,127 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pusat unduhan resmi LUMEN untuk Android: versi terbaru, catatan rilis, dan verifikasi file.">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1018" media="(prefers-color-scheme: dark)">
-<title>LUMEN — Unduh untuk Android</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Cpath d='M11 8v14h10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="pusat unduhan resmi lumen untuk android: versi terbaru, catatan rilis, dan verifikasi file.">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d14" media="(prefers-color-scheme: dark)">
+<title>lumen — unduh untuk android</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%234254f5'/%3E%3Cpath d='M11 8v14h10' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="LUMEN — beranda">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name" data-app-name>LUMEN</span>
-    </a>
-    <nav id="nav" aria-label="Navigasi utama">
-      <a href="#unduh">Unduh</a>
-      <a href="#riwayat">Riwayat versi</a>
-      <a href="#panduan">Panduan</a>
-      <a href="#faq">Pertanyaan umum</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
-    </button>
-  </div>
+<header class="top wrap">
+  <a class="brand gummy-soft" href="#top" aria-label="lumen — beranda">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name" data-app-name>lumen</span>
+  </a>
 </header>
+
+<nav class="dock" id="dock" aria-label="menu utama">
+  <span class="dock-ind" id="dockInd" aria-hidden="true"></span>
+  <a href="#unduh" data-sec="unduh">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>apk</span>
+  </a>
+  <a href="#riwayat" data-sec="riwayat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>riwayat</span>
+  </a>
+  <a href="#panduan" data-sec="panduan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5C4.5 4.7 5.2 4 6 4h4.5c.8 0 1.5.7 1.5 1.5V20c0-.8-.7-1.5-1.5-1.5H6c-.8 0-1.5-.7-1.5-1.5V5.5zM19.5 5.5c0-.8-.7-1.5-1.5-1.5h-4.5c-.8 0-1.5.7-1.5 1.5V20c0-.8.7-1.5 1.5-1.5H18c.8 0 1.5-.7 1.5-1.5V5.5z"/></svg><span>panduan</span>
+  </a>
+  <a href="#faq" data-sec="faq">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 014.6.8c0 1.6-2.3 2-2.3 3.4M12 17v.1"/></svg><span>faq</span>
+  </a>
+</nav>
 
 <main id="top">
 
-<!-- HERO + RILIS TERBARU -->
 <section class="hero" id="unduh">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Distribusi resmi · Android</p>
-      <h1><span data-app-name>LUMEN</span> untuk Android</h1>
-      <p class="lede" id="appDescription">Unduh versi terbaru langsung dari sumber resmi.</p>
-      <ul class="assurances">
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>File resmi tanpa perantara</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Checksum SHA-256 untuk verifikasi</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Riwayat versi tersimpan lengkap</li>
+      <p class="pill reveal">distribusi resmi · android</p>
+      <h1 class="reveal" style="--d:1"><span data-app-name>lumen</span> <em>untuk android</em></h1>
+      <p class="lede reveal" style="--d:2" id="appDescription">unduh versi terbaru langsung dari sumber resmi.</p>
+      <ul class="chips reveal" style="--d:3">
+        <li>file resmi tanpa perantara</li>
+        <li>checksum sha-256</li>
+        <li>riwayat versi lengkap</li>
       </ul>
     </div>
 
-    <aside class="latest" id="latest" aria-live="polite">
-      <div class="state-loading">Memuat informasi rilis…</div>
+    <aside class="latest gummy-card reveal" style="--d:2" id="latest" aria-live="polite">
+      <div class="state-loading">memuat informasi rilis…</div>
     </aside>
   </div>
 </section>
 
-<!-- RIWAYAT -->
 <section class="section" id="riwayat">
   <div class="wrap">
-    <header class="section-head">
-      <p class="eyebrow">Changelog</p>
-      <h2>Riwayat versi</h2>
-      <p class="sub">Seluruh rilis tersedia di sini, dari yang terbaru. Rilis lama tetap dapat diunduh bila diperlukan.</p>
+    <header class="section-head reveal">
+      <p class="pill">changelog</p>
+      <h2>riwayat versi</h2>
+      <p class="sub">semua rilis tersedia di sini, dari yang terbaru. rilis lama tetap bisa diunduh bila diperlukan.</p>
     </header>
-    <div class="timeline" id="versionList"><p class="state-loading">Memuat daftar versi…</p></div>
+    <div class="timeline" id="versionList"><p class="state-loading">memuat daftar versi…</p></div>
   </div>
 </section>
 
-<!-- PANDUAN -->
-<section class="section alt" id="panduan">
+<section class="section" id="panduan">
   <div class="wrap">
-    <header class="section-head">
-      <p class="eyebrow">Panduan</p>
-      <h2>Cara memasang</h2>
-      <p class="sub">Tiga langkah singkat. Tidak memerlukan akun atau pendaftaran.</p>
+    <header class="section-head reveal">
+      <p class="pill">panduan</p>
+      <h2>cara memasang</h2>
+      <p class="sub">tiga langkah singkat. tidak perlu akun atau pendaftaran.</p>
     </header>
     <ol class="steps">
-      <li>
+      <li class="gummy-card reveal" style="--d:0">
         <span class="step-no">1</span>
-        <h3>Unduh file APK</h3>
-        <p>Tekan tombol <b>Unduh</b> pada rilis terbaru. Jika browser menampilkan peringatan tipe file, pilih <b>Tetap unduh</b>.</p>
+        <h3>unduh file apk</h3>
+        <p>tekan tombol <b>unduh</b> pada rilis terbaru. jika browser menampilkan peringatan tipe file, pilih <b>tetap unduh</b>.</p>
       </li>
-      <li>
+      <li class="gummy-card reveal" style="--d:1">
         <span class="step-no">2</span>
-        <h3>Izinkan pemasangan</h3>
-        <p>Buka file yang telah diunduh. Bila diminta, aktifkan <b>Izinkan dari sumber ini</b> pada pengaturan Android, lalu kembali.</p>
+        <h3>izinkan pemasangan</h3>
+        <p>buka file yang telah diunduh. bila diminta, aktifkan <b>izinkan dari sumber ini</b> di pengaturan android, lalu kembali.</p>
       </li>
-      <li>
+      <li class="gummy-card reveal" style="--d:2">
         <span class="step-no">3</span>
-        <h3>Pasang dan buka</h3>
-        <p>Tekan <b>Pasang</b>. Setelah selesai, buka <span data-app-name>LUMEN</span> dari layar utama.</p>
+        <h3>pasang dan buka</h3>
+        <p>tekan <b>pasang</b>. setelah selesai, buka <span data-app-name>lumen</span> dari layar utama.</p>
       </li>
     </ol>
-    <div class="callout">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <p><b>Memperbarui dari versi lama:</b> pasang APK baru langsung di atas aplikasi yang ada. Data Anda tetap aman, jadi tidak perlu menghapus aplikasi terlebih dahulu.</p>
+    <div class="callout reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.1"/></svg>
+      <p><b>memperbarui dari versi lama:</b> pasang apk baru langsung di atas aplikasi yang ada. data anda tetap aman, tidak perlu menghapus aplikasi terlebih dahulu.</p>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
 <section class="section" id="faq">
   <div class="wrap narrow">
-    <header class="section-head">
-      <p class="eyebrow">Bantuan</p>
-      <h2>Pertanyaan umum</h2>
+    <header class="section-head reveal">
+      <p class="pill">bantuan</p>
+      <h2>pertanyaan umum</h2>
     </header>
     <div class="faq">
-      <details>
-        <summary>Android menampilkan peringatan “sumber tidak dikenal”. Apakah aman?</summary>
-        <p>Peringatan ini muncul pada semua aplikasi yang dipasang di luar Google Play. Pastikan Anda mengunduh dari halaman resmi ini, lalu cocokkan checksum (lihat pertanyaan berikutnya) bila ingin memastikan file belum berubah.</p>
+      <details class="reveal">
+        <summary>android menampilkan peringatan “sumber tidak dikenal”. apakah aman?</summary>
+        <p>peringatan ini muncul pada semua aplikasi yang dipasang di luar google play. pastikan anda mengunduh dari halaman resmi ini, lalu cocokkan checksum (lihat pertanyaan berikutnya) bila ingin memastikan file belum berubah.</p>
       </details>
-      <details>
-        <summary>Bagaimana cara memverifikasi keaslian file?</summary>
-        <p>Setiap rilis menampilkan checksum SHA-256. Setelah mengunduh, hitung checksum file Anda dengan aplikasi pemeriksa hash di Android, atau perintah <code>sha256sum nama-file.apk</code> di komputer. Jika hasilnya sama persis dengan yang tertera, file asli dan utuh.</p>
+      <details class="reveal" style="--d:1">
+        <summary>bagaimana cara memverifikasi keaslian file?</summary>
+        <p>setiap rilis menampilkan checksum sha-256. setelah mengunduh, hitung checksum file anda dengan aplikasi pemeriksa hash di android, atau perintah <code>sha256sum nama-file.apk</code> di komputer. jika hasilnya sama persis dengan yang tertera, file asli dan utuh.</p>
       </details>
-      <details>
-        <summary>Pemasangan gagal dengan pesan “aplikasi tidak terpasang”.</summary>
-        <p>Penyebab paling umum: versi yang terpasang ditandatangani dengan kunci berbeda, penyimpanan penuh, atau file belum selesai diunduh. Periksa ruang penyimpanan, unduh ulang file, lalu coba lagi. Bila tetap gagal, hapus versi lama lalu pasang ulang (data lokal akan hilang).</p>
+      <details class="reveal" style="--d:2">
+        <summary>pemasangan gagal dengan pesan “aplikasi tidak terpasang”.</summary>
+        <p>penyebab paling umum: versi yang terpasang ditandatangani dengan kunci berbeda, penyimpanan penuh, atau file belum selesai diunduh. periksa ruang penyimpanan, unduh ulang file, lalu coba lagi. bila tetap gagal, hapus versi lama lalu pasang ulang (data lokal akan hilang).</p>
       </details>
-      <details>
-        <summary>Apakah saya perlu menghapus versi lama sebelum memperbarui?</summary>
-        <p>Tidak. Pasang APK versi terbaru di atas versi yang ada. Android akan memperbarui aplikasi dan mempertahankan data Anda.</p>
+      <details class="reveal" style="--d:3">
+        <summary>apakah saya perlu menghapus versi lama sebelum memperbarui?</summary>
+        <p>tidak. pasang apk versi terbaru di atas versi yang ada. android akan memperbarui aplikasi dan mempertahankan data anda.</p>
       </details>
     </div>
   </div>
@@ -127,9 +131,9 @@
 
 <footer class="footer">
   <div class="wrap foot">
-    <span class="brand small"><span class="brand-mark" aria-hidden="true"></span><span data-app-name>LUMEN</span></span>
-    <span>© <span id="year"></span> <span data-app-name>LUMEN</span>. Seluruh hak cipta dilindungi.</span>
-    <a href="#top">Kembali ke atas ↑</a>
+    <span class="brand small"><span class="brand-mark" aria-hidden="true"></span><span data-app-name>lumen</span></span>
+    <span>© <span id="year"></span> <span data-app-name>lumen</span>. seluruh hak cipta dilindungi.</span>
+    <a href="#top">kembali ke atas ↑</a>
   </div>
 </footer>
 
