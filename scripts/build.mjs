@@ -7,6 +7,7 @@ import { inflateRawSync } from 'node:zlib';
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findIcon } from './apk-icon.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'data', 'releases.json');
@@ -38,8 +39,34 @@ function entryData(buf, en) {
 async function extractIcon(apkPath, id) {
   try {
     const buf = await readFile(apkPath);
+    const entries = readZipEntries(buf);
+    const byName = new Map(entries.map((e) => [e.name, e]));
+    const read = (n) => (byName.has(n) ? entryData(buf, byName.get(n)) : null);
+
+    // 1) Cara utama: baca ikon yang dideklarasikan di AndroidManifest + resources.arsc
+    try {
+      const f = findIcon(read);
+      const data = f && read(f.img);
+      if (data) {
+        await mkdir(iconsDir, { recursive: true });
+        const ext = /\.webp$/i.test(f.img) ? 'webp' : 'png';
+        await writeFile(join(iconsDir, `${id}.${ext}`), data);
+        let bg;
+        if (f.bgColor) bg = f.bgColor;
+        else if (f.bgImg && read(f.bgImg)) {
+          const bext = /\.webp$/i.test(f.bgImg) ? 'webp' : 'png';
+          await writeFile(join(iconsDir, `${id}-bg.${bext}`), read(f.bgImg));
+          bg = `/icons/${id}-bg.${bext}`;
+        }
+        return { src: `/icons/${id}.${ext}`, fg: !!f.fg, bg };
+      }
+    } catch (err) {
+      console.warn(`! pembacaan manifest/resources gagal (${err.message}), mencoba cara cadangan.`);
+    }
+
+    // 2) Cadangan: tebak dari nama file
     let best = null;
-    for (const en of readZipEntries(buf)) {
+    for (const en of entries) {
       const m = en.name.match(/^res\/(?:mipmap|drawable)([^/]*)\/([^/]+)\.(png|webp)$/i);
       if (!m) continue;
       const base = m[2].toLowerCase();
@@ -49,7 +76,11 @@ async function extractIcon(apkPath, id) {
       const score = (fg ? 0 : 100000) + (dens ? dens[1] : 100) * 10 + (base.includes('round') ? 0 : 5) + (base === 'ic_launcher' ? 3 : 0);
       if (!best || score > best.score) best = { en, ext: m[3].toLowerCase(), score, fg };
     }
-    if (!best) return null;
+    if (!best) {
+      const imgs = entries.map((e) => e.name).filter((n) => /^res\/.*\.(png|webp)$/i.test(n));
+      console.warn(`! ikon tidak ditemukan di ${apkPath}. Contoh gambar di dalam APK (${imgs.length}): ${imgs.slice(0, 8).join(', ') || '-'}`);
+      return null;
+    }
     await mkdir(iconsDir, { recursive: true });
     const fileName = `${id}.${best.ext}`;
     await writeFile(join(iconsDir, fileName), entryData(buf, best.en));
@@ -84,7 +115,7 @@ for (const [i, r] of (data.releases || []).entries()) {
       item.size = info.size;
       item.sha256 = await sha256(path);
       item.date = r.date || info.mtime.toISOString().slice(0, 10);
-      if (!r.icon) { const ic = await extractIcon(path, name.replace(/[^\w.-]/g, '_')); if (ic) { item.icon = ic.src; if (ic.fg) item.iconFg = true; } }
+      if (!r.icon) { const ic = await extractIcon(path, name.replace(/[^\w.-]/g, '_')); if (ic) { item.icon = ic.src; if (ic.fg) item.iconFg = true; if (ic.bg) item.iconBg = ic.bg; } }
     } catch {
       console.warn(`! ${label}: file public/downloads/${name} tidak ditemukan, rilis dilewati.`);
       continue;
@@ -105,7 +136,7 @@ for (const name of await readdir(downloads).catch(() => [])) {
   const info = await stat(path);
   const version = (name.match(/(\d+(?:\.\d+)+)/) || [])[1] || name.replace(/\.apk$/i, '');
   const icon = await extractIcon(path, name.replace(/[^\w.-]/g, '_'));
-  releases.push({ version, file: name, ...(icon && { icon: icon.src, ...(icon.fg && { iconFg: true }) }), size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
+  releases.push({ version, file: name, ...(icon && { icon: icon.src, ...(icon.fg && { iconFg: true }), ...(icon.bg && { iconBg: icon.bg }) }), size: info.size, sha256: await sha256(path), date: info.mtime.toISOString().slice(0, 10), notes: [] });
   console.log(`+ ${name}: terdeteksi otomatis sebagai versi ${version} (tambahkan catatan di data/releases.json bila perlu).`);
 }
 
